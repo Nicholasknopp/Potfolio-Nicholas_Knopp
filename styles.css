@@ -22,17 +22,6 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-theme="light"] {
-  --bg: #f4f7fc;
-  --bg-soft: #e9eefb;
-  --surface: rgba(255, 255, 255, 0.78);
-  --surface-solid: #ffffff;
-  --border: rgba(30, 60, 120, 0.14);
-  --text: #101a30;
-  --text-muted: #56617c;
-  --shadow: 0 20px 45px -24px rgba(20, 40, 90, 0.35);
-}
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
@@ -122,17 +111,6 @@ img { max-width: 100%; display: block; }
   transition: color 0.25s, background 0.25s;
 }
 .nav-link:hover, .nav-link.active { color: var(--text); background: var(--surface); }
-
-.theme-toggle {
-  display: grid; place-items: center; width: 40px; height: 40px; margin-left: 0.35rem;
-  border-radius: 11px; border: 1px solid var(--border); background: var(--surface);
-  color: var(--text); cursor: pointer; transition: transform 0.25s var(--ease), border-color 0.25s;
-}
-.theme-toggle:hover { transform: translateY(-2px); border-color: var(--accent-1); }
-[data-theme="dark"] .icon-sun { display: none; }
-[data-theme="light"] .icon-moon { display: none; }
-.icon-sun { fill: currentColor; }
-.icon-moon { fill: currentColor; }
 
 .nav-toggle {
   display: none; flex-direction: column; gap: 5px; width: 44px; height: 44px;
@@ -367,7 +345,6 @@ a.contact-card:hover { transform: translateY(-6px); border-color: var(--accent-1
   }
   .nav-menu.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .nav-link { padding: 0.8rem 0.6rem; font-size: 1rem; }
-  .theme-toggle { margin: 0.6rem 0 0; }
   .section { padding: 4.5rem 0; }
   .stats, .info-cards { grid-template-columns: 1fr 1fr; }
 }
@@ -400,7 +377,7 @@ a.contact-card:hover { transform: translateY(-6px); border-color: var(--accent-1
 
   /* Esconde tudo que é interface/decorativo */
   .bg-grid, .bg-glow, .scroll-progress, .site-header, .scroll-hint,
-  .hero-visual, .hero-actions, .theme-toggle, .nav-toggle, .filters,
+  .hero-visual, .hero-actions, .nav-toggle, .filters,
   .projects-more, .site-footer, .contact-icon, .bar, .project-icon,
   .project-cta svg, .cursor { display: none !important; }
 

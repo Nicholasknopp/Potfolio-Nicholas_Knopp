@@ -7,20 +7,6 @@
   const $  = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  /* ---------- Tema (claro/escuro) ---------- */
-  const root = document.documentElement;
-  const themeToggle = $("#themeToggle");
-  const storedTheme = localStorage.getItem("nk-theme");
-  const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-
-  root.setAttribute("data-theme", storedTheme || (prefersLight ? "light" : "dark"));
-
-  themeToggle?.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("nk-theme", next);
-  });
-
   /* ---------- Menu mobile ---------- */
   const navToggle = $("#navToggle");
   const navMenu = $("#navMenu");
